@@ -94,11 +94,17 @@ GitHub Actions runs Python compilation and the Flask/API test suite on `prePubli
 ## Main web routes
 
 - `/` — home
+- `/pos` — KALLAH POS downloads and installation guides for Android and Windows
 - `/<city>` — city discovery
 - `/<city>/<category>` — category and filters
 - `/<city>/<category>/<business>` — business profile
 - `/<city>/<category>/<business>/<person>` — professional profile
 - `/robots.txt` and `/sitemap.xml`
+
+The POS landing page reads platform and installation copy from
+`content/global/pos.json`. Its download buttons use the existing
+`kallah.in/download.php` service, which resolves the latest published
+installers from R2 at download time.
 
 ## Flutter API
 

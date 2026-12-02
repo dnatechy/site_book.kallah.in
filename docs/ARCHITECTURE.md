@@ -44,6 +44,13 @@ See API_CONTRACT.md. The mobile bootstrap endpoint returns site config, JSON-dri
 - Live phase: MariaDB is the source of truth for capacity, availability, booking, cancellation and audit history. The API response shape remains stable; the data provider changes from JSON preview to transactional DB queries.
 - Never claim a slot is reserved until the server commits it.
 
+## POS downloads
+
+Flask renders `/pos` from `content/global/pos.json`. Android and Windows
+installer links use the public KALLAH download service on `kallah.in`,
+which resolves the latest release from R2 for each click. The booking
+application does not need release manifests or storage credentials.
+
 ## Hosting and branches
 
 - Develop and test on prePublish.

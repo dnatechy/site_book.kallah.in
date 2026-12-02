@@ -1,10 +1,10 @@
 """Public pages, category-specific filters, and SEO."""
 from xml.etree import ElementTree as ET
-from flask import Blueprint, Response, abort, current_app, jsonify, redirect, render_template, request
+from flask import Blueprint, Response, abort, current_app, jsonify, redirect, render_template, request, url_for
 from ..content import (
     filter_businesses, get_business, get_businesses, get_categories,
     get_category, get_city, get_locations, get_professional, get_quick_links,
-    get_theme, page_meta, theme_css, demo_enabled,
+    get_theme, page_meta, theme_css, demo_enabled, global_config,
 )
 
 web_bp = Blueprint("web", __name__)
@@ -49,7 +49,14 @@ def _home(city, root):
 def home():
     cities = get_locations()
     city = get_city("trichy") or (cities[0] if cities else None)
-    return render_template("pages/home.html", meta=_meta("home", True), **_home(city, True))
+    return render_template("pages/home.html", meta=_meta("home", True),
+                           pos_link=global_config("pos")["booking_link"], **_home(city, True))
+
+
+@web_bp.get("/pos")
+def pos_page():
+    return render_template("pages/pos.html", pos=global_config("pos"),
+                           canonical=current_app.config["SITE_URL"] + request.path)
 
 
 @web_bp.get("/demo-bookings")
@@ -164,7 +171,9 @@ def robots():
 
 @web_bp.get("/sitemap.xml")
 def sitemap():
-    urls = [] if demo_enabled() else ["/"]
+    urls = [url_for("web.pos_page")]
+    if not demo_enabled():
+        urls.append("/")
     for city in ([] if demo_enabled() else get_locations()):
         slug = city["slug"]
         with_businesses = []

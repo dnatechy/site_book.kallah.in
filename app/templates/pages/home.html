@@ -9,6 +9,7 @@
     <div class="hero-actions">
       <button class="button button-primary" type="button" data-open-location>⌖ {{ home.hero.primary_action }}</button>
       {% if city %}<a class="button button-secondary" href="#browse">{{ home.hero.secondary_action_prefix }} {{ city.name }}</a>{% endif %}
+      <a class="button button-secondary" href="{{ url_for('web.pos_page') }}">{{ pos_link }}</a>
     </div>
     {% if locations %}
     <div class="hero-districts">

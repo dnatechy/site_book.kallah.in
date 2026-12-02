@@ -1,0 +1,47 @@
+{
+  "title": "Download KALLAH POS for Android & Windows",
+  "description": "Download KALLAH POS for Android phones, tablets and Windows PCs. Manage billing, stock and sales from your shop counter.",
+  "booking_link": "Download KALLAH POS",
+  "slogan": "வர்றத கல்லாவுல போடு!",
+  "platforms": [
+    {
+      "id": "android",
+      "name": "Android",
+      "devices": "Phones and tablets",
+      "download_url": "https://kallah.in/download.php?platform=android",
+      "install_steps": [
+        "Download KALLAH POS and open the downloaded file.",
+        "If Android asks for permission, allow installation from the app you used to open the file. You can turn that permission off after installing.",
+        "Open KALLAH POS and sign in with your business credentials to activate your device."
+      ]
+    },
+    {
+      "id": "windows",
+      "name": "Windows",
+      "devices": "64-bit desktops and laptops",
+      "download_url": "https://kallah.in/download.php?platform=windows",
+      "install_steps": [
+        "Download KALLAH POS and open the installer.",
+        "Follow the setup instructions, then launch KALLAH POS from the Start menu.",
+        "Sign in with your business credentials to activate your device."
+      ]
+    }
+  ],
+  "features": [
+    {
+      "icon": "receipt",
+      "title": "Bill at the counter",
+      "description": "Add products, record sales and create bills for your customers."
+    },
+    {
+      "icon": "box",
+      "title": "Keep track of stock",
+      "description": "Organize your products and see what you have on hand."
+    },
+    {
+      "icon": "chart",
+      "title": "See how your shop is doing",
+      "description": "Review your sales and daily activity from a single dashboard."
+    }
+  ]
+}
