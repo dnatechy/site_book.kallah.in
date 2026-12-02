@@ -79,12 +79,3 @@ Current slots are read-only JSON schedule previews. Demo selections are local-on
   tokens centralized. Future Flutter clients consume API atlas coordinates.
 - Preserve Flask API services, search/pagination/availability and booking truth;
   do not replace hosting application files with the preview runtime.
-
-## KALLAH POS download page
-
-- The booking homepage links to `/pos`, a Flask/Jinja page for Android and
-  Windows installation. Platform settings and instructions live in
-  `content/global/pos.json`.
-- Use the public installer endpoints on `kallah.in` so both sites share
-  the same latest R2 releases. Keep release notes and checksums out of
-  the public page.

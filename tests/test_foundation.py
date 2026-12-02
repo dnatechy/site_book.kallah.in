@@ -12,18 +12,6 @@ def test_home_health_and_theme(client):
     assert client.get("/api/v1/config/theme").json["theme"]["colors"]["primary"] == "#E53935"
 
 
-def test_pos_downloads_are_linked_from_home(client):
-    assert b'href="/pos">Download KALLAH POS</a>' in client.get("/").data
-    response = client.get("/pos")
-    assert response.status_code == 200
-    assert b'rel="canonical" href="https://book.kallah.in/pos"' in response.data
-    for platform in (b"android", b"windows"):
-        assert b'href="https://kallah.in/download.php?platform=' + platform + b'"' in response.data
-    assert b"Release details" not in response.data
-    assert b"SHA-256" not in response.data
-    assert b"https://book.kallah.in/pos" in client.get("/sitemap.xml").data
-
-
 def test_location_category_and_empty_sitemap(client):
     assert client.get("/trichy").status_code == 200
     response = client.get("/trichy/clinics")
