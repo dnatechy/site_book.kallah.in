@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+@media(max-width:430px){.site-header .header-inner{gap:6px}.site-header .brand{font-size:17px}.site-header .location-button{font-size:12px;gap:5px;padding:8px;max-width:46vw;white-space:normal}}
+.dairy{max-width:900px;margin:clamp(18px,4vw,52px) auto 56px;overflow-wrap:anywhere}
+.dairy .shop{border:1px solid var(--color-border);border-radius:24px;overflow:hidden;background:var(--color-surface);box-shadow:var(--shadow-card)}
+.dairy .intro,.dairy .milk-list{padding:clamp(18px,4vw,40px)}
+.dairy .intro{background:linear-gradient(115deg,#073e39,#13654e);color:white;position:relative;isolation:isolate;overflow:hidden}
+.dairy .intro svg{position:absolute;right:0;bottom:0;width:54%;min-width:240px;opacity:.32;z-index:-1}
+.dairy .shop img{display:block;width:100%;max-height:420px;object-fit:cover}
+.dairy h1{font:500 clamp(32px,6vw,58px)/1.1 var(--font-display);margin:14px 0;color:inherit;letter-spacing:-.035em}
+.dairy .intro p{color:inherit;margin:8px 0;line-height:1.6}
+.dairy small{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.dairy nav,.dairy .discover{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.dairy nav a,.dairy .explore{display:inline-flex;align-items:center;min-height:46px;padding:12px 18px;border-radius:14px;font-weight:700;background:white;color:#073e39;text-decoration:none}
+.dairy nav a:first-child{background:#ffda81}
+.dairy h2{font:500 26px/1.25 var(--font-display);margin:0}
+.dairy .line{display:flex;align-items:baseline;justify-content:space-between;gap:18px;border-bottom:1px solid var(--color-border);padding:17px 0}
+.dairy .line:last-child{border:0;padding-bottom:0}
+.dairy .line span,.dairy .discover span{color:var(--color-muted);font-size:14px}
+.dairy .discover a{display:grid;gap:8px;flex:1 1 190px;padding:18px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:16px;color:var(--color-ink);text-decoration:none}
+.dairy .discover a:hover{border-color:var(--color-primary)}
+.dairy .explore{background:var(--color-primary);color:#fff;margin-top:18px}
+.dairy aside{margin-top:36px}
+</style>
+<div class="dairy">
+{% if shop %}
+<article class="shop">
+{% if shop.photo %}<img src="data:image/jpeg;base64,{{ shop.photo }}" alt="{{ shop.name }}">{% endif %}
+<div class="intro">
+<svg viewBox="0 0 420 158" aria-hidden="true"><circle cx="332" cy="68" r="51" fill="#ffd676"/><path fill="#6fd7ae" d="M0 158Q273 31 420 96V158Z"/><path fill="#32ae8a" d="M0 105Q143 80 420 156V158H0Z"/></svg>
+<small>KALLAH Dairy</small>
+<h1>{{ shop.name }}</h1>
+{% if shop.tagline %}<p>{{ shop.tagline }}</p>{% endif %}
+{% if shop.area %}<p>Delivers in <strong>{{ shop.area }}</strong></p>{% endif %}
+{% if shop.links %}<nav aria-label="Contact the dairy">{% for label, href in shop.links %}<a href="{{ href }}" rel="noopener noreferrer nofollow">{{ label }}</a>{% endfor %}</nav>{% endif %}
+</div>
+{% if shop.products %}<section class="milk-list"><h2>Products &amp; prices</h2>
+{% for name, unit, price in shop.products %}<div class="line"><strong>{{ name }}</strong><div><b>{{ price }}</b> <span>/ {{ unit }}</span></div></div>{% endfor %}
+</section>{% endif %}
+</article>
+<aside><h2>Explore more on KALLAH Book</h2>
+{% if suggestions %}<div class="discover">
+{% for city, category, entry in suggestions %}
+<a href="{{ url_for('web.business_page', city_slug=city.slug, category_slug=category.slug, business_slug=entry.slug) }}">
+<span>{{ category.name }} · {{ city.name }}{% if entry.is_demo %} · Demo{% endif %}</span><strong>{{ entry.name }}</strong></a>
+{% endfor %}</div>{% endif %}
+</aside>
+{% else %}
+<h1>{{ 'Please try again shortly' if status == 503 else 'Shop unavailable' }}</h1>
+<p>{{ 'We couldn’t load this shop right now.' if status == 503 else 'This shop is closed or its link has changed.' }}</p>
+{% endif %}
+<a class="explore" href="{{ url_for('web.home') }}">Browse all services →</a>
+</div>
+{% endblock %}
