@@ -205,3 +205,9 @@ def not_found(_error):
             },
         }), 404
     return render_template("pages/404.html", meta=_meta("not_found", False)), 404
+
+
+@web_bp.get("/m/<slug>")
+def dairy_profile(slug):
+    from .dairy import profile_response
+    return profile_response(slug)
